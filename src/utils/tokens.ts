@@ -9,7 +9,7 @@ function getAccessSecret(): jwt.Secret {
 }
 
 export function signAccessToken(userId: string, role: UserRole): string {
-  const expiresIn = (process.env.ACCESS_TOKEN_EXPIRES_IN ?? "15m") as ExpiresIn;
+  const expiresIn = (process.env.ACCESS_TOKEN_EXPIRES_IN ?? "7d") as ExpiresIn;
   return jwt.sign({ sub: userId, role, typ: "access" }, getAccessSecret(), { expiresIn } as jwt.SignOptions);
 }
 
